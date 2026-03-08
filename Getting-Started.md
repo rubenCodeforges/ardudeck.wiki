@@ -11,7 +11,7 @@
 ### Platform Notes
 
 - **Windows** -- The app is unsigned. Windows Defender may show a SmartScreen warning on first launch. Click "More info" then "Run anyway".
-- **macOS** -- The app is unsigned. Right-click the .app and select "Open" to bypass Gatekeeper on first launch.
+- **macOS** -- The app is unsigned. After downloading, remove the quarantine attribute by running `xattr -cr /Applications/ArduDeck.app` in Terminal, then open the app normally. Alternatively, right-click the .app and select "Open" to bypass Gatekeeper.
 - **Linux** -- AppImage requires `libfuse2`. Install with `sudo apt install libfuse2` on Ubuntu/Debian. Make the AppImage executable with `chmod +x ArduDeck-*.AppImage`.
 
 ## Connecting Your Flight Controller
