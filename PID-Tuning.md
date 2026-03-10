@@ -6,7 +6,7 @@ The PID Tuning tab lets you adjust proportional, integral, derivative, and feedf
 
 Three columns: **Roll**, **Pitch**, and **Yaw**. Each column has sliders for available gains.
 
-![TODO: screenshot of PID tuning tab]()
+![PID Tuning tab with Roll, Pitch, and Yaw gain sliders and quick presets](screenshots/msp_pid_tuning.png)
 
 ## Gain Types
 

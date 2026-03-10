@@ -80,4 +80,4 @@ Additional items appear when connected:
 - **Calibration** -- Accelerometer and compass calibration wizards (any connection)
 - **CLI Terminal** -- Direct CLI access (MSP connections only)
 
-![TODO: screenshot of main interface with navigation rail]()
+![ArduDeck welcome screen with navigation rail and connection panel](screenshots/welcome_screen_not_connected.png)

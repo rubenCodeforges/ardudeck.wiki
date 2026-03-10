@@ -16,7 +16,7 @@ All parameters are displayed in a sortable, searchable table:
 
 Click any column header to sort. Click the same header again to reverse sort direction.
 
-![TODO: screenshot of all parameters tab]()
+![All Parameters tab with searchable parameter table](screenshots/params_screen.png)
 
 ## Search and Filter
 
