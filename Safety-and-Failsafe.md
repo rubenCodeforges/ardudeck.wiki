@@ -62,3 +62,9 @@ Arming checks prevent the vehicle from arming if something is wrong. Three quick
 | Custom | Toggle individual checks on/off |
 
 In Custom mode, a grid of individual checks is shown (16+ checks). Each can be toggled independently. Checks include items like GPS lock, compass calibration, battery level, RC calibration, accelerometer health, and more.
+
+## MAVLink Signing
+
+Located at the bottom of the Safety tab. Prevents unauthorized access to your vehicle by cryptographically signing all MAVLink packets.
+
+See the dedicated [[MAVLink Signing]] page for full setup instructions, proxy configuration, and troubleshooting.

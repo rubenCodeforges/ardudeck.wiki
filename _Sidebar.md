@@ -11,6 +11,7 @@
 - [[Receiver]]
 - [[Serial Ports]]
 - [[Safety and Failsafe]]
+- [[MAVLink Signing]]
 - [[Battery]]
 - [[Tuning Presets]]
 - [[All Parameters]]
