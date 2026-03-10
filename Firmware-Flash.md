@@ -14,6 +14,10 @@ The Firmware Flash view lets you update or change the firmware on your flight co
 
 ## Flash Workflow
 
+The screenshot below shows the Firmware Flash view with a board connected via SITL. You can see the searchable board dropdown with Auto-detect, vehicle type buttons (Copter, Plane, VTOL, Rover, Boat, Sub), firmware source selection (ArduPilot, PX4, Betaflight, iNav, Custom File), and the Flash Firmware button at the bottom.
+
+![Firmware Flash view ready to flash with board, vehicle type, and firmware source selected](screenshots/firmware_flash.png)
+
 ### Step 1: Detect Your Board
 
 Connect your flight controller via USB. ArduDeck scans for the board automatically and displays:
@@ -40,8 +44,6 @@ For custom firmware, click the file button and select your `.apj`, `.bin`, or `.
 Click **Flash**. A progress bar shows real-time status as the firmware is written. Do not disconnect the board during flashing.
 
 On success, a confirmation message appears. Unplug and reconnect your board to start using the new firmware.
-
-![Firmware Flash view with board detection, vehicle type selection, and flash button](screenshots/firmware_flash.png)
 
 ## Boot Pad Wizard
 

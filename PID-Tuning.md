@@ -4,20 +4,20 @@ The PID Tuning tab lets you adjust proportional, integral, derivative, and feedf
 
 ## Layout
 
-Three columns: **Roll**, **Pitch**, and **Yaw**. Each column has sliders for available gains.
+Three columns: **Roll**, **Pitch**, and **Yaw**. Each column has sliders for the available gains. At the top, **Quick Presets** (Beginner, Freestyle, Racing, Cinematic, Stock) apply a tuning style instantly. You can also save and load your own profiles under **My Presets**.
 
-![PID Tuning tab with Roll, Pitch, and Yaw gain sliders and quick presets](screenshots/msp_pid_tuning.png)
+![PID Tuning tab with Quick Presets and Roll, Pitch, Yaw gain sliders](screenshots/msp_pid_tuning.png)
 
 ## Gain Types
 
-| Gain | Color | What It Does |
-|------|-------|--------------|
-| P (Proportional) | Blue | Controls response speed. Higher = snappier response |
-| I (Integral) | Green | Keeps the aircraft on target. Higher = more stable hover/hold |
-| D (Derivative) | Purple | Dampens oscillation. Higher = smoother stops |
-| FF (Feedforward) | Orange | Anticipates stick commands. Available on modern firmware only |
+Each slider shows a friendly label and a hint describing its effect:
 
-Each slider shows the gain name, current value, and a hint describing its effect.
+| Gain | Label | What It Does |
+|------|-------|--------------|
+| P (Proportional) | P - Response | Controls response speed. Higher = snappier response |
+| I (Integral) | I - Stability | Keeps the aircraft on target. Higher = more stable hover/hold |
+| D (Derivative) | D - Smoothness | Dampens oscillation. Higher = smoother stops |
+| FF (Feedforward) | -- | Anticipates stick commands. Available on modern firmware only |
 
 ## PID Schemes
 

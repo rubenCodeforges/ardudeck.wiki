@@ -10,15 +10,15 @@ Select which RC channel controls flight modes (channels 5-12). Click **Detect** 
 
 Toggle between two layouts:
 
-### Simple View (3-position switch)
+### Simple View
 
-Shows three slots mapped to Low, Mid, and High switch positions. Each slot has a mode dropdown and a safety indicator. This is the most common setup for 3-position switches.
+In Simple view, each mode is shown as a card with its AUX channel assignment, PWM range, current PWM value, and an active/inactive badge. Toggle **Simple** / **Advanced** in the top-right corner. A **Reconfigure with Wizard** button lets you set up modes from scratch.
+
+![Flight Modes in Simple view showing ARM and HORIZON mode assignments with live PWM values](screenshots/msp_modes_simple.png)
 
 ### Advanced View (6-slot)
 
 Shows all 6 mode slots in a grid. Each slot displays its PWM range (within 900-2100us), a mode dropdown, and whether the slot is currently active. Use this when your transmitter sends distinct PWM values for each position.
-
-![Flight Modes tab in Simple view showing mode slots with live status](screenshots/msp_modes_simple.png)
 
 ## Live Feedback
 

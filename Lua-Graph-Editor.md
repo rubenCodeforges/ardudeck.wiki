@@ -19,6 +19,18 @@ The Lua Graph Editor is a visual scripting environment for ArduPilot. Instead of
 | Inspector | Properties and details for the selected node |
 | Lua Preview | Live preview of the compiled Lua output |
 
+### Node Palette
+
+The left sidebar lists all available nodes organized into categories: **Sensors** (16 nodes), **Logic** (7), **Math** (9), **Actions** (9), **Timing** (6), **Variables** (3), and **Flow** (1). Use the search bar at the top to filter by name. The status bar at the bottom shows the total node count, graph validity, and estimated memory usage.
+
+![Node Palette showing categories, search, and graph status](screenshots/lua_node_list_left_sidebar.png)
+
+### Inspector
+
+Selecting a node opens its details in the right-side inspector. It shows the node's category, name, and description, followed by editable **Properties** (e.g., LED Instance) and a **Ports** section listing each input with its expected data type (boolean, number, etc.). The **Lua Preview** panel at the bottom shows the compiled output in real time.
+
+![Inspector panel for a NeoPixel LED node showing properties and typed input ports](screenshots/lua_node_properties_right_sidebar.png)
+
 ## Toolbar Actions
 
 - **New** -- Create a blank graph
@@ -28,7 +40,15 @@ The Lua Graph Editor is a visual scripting environment for ArduPilot. Instead of
 - **Export Lua** -- Compile and save a `.lua` file
 - **Undo / Redo** -- Standard undo/redo for all graph changes
 
-![Lua Graph Editor with node palette, canvas, and inspector panel](screenshots/lua_loaded_template.png)
+### Templates
+
+The Templates dialog provides pre-built scripts grouped by category (Safety, Utility, etc.). Each template shows a description, node count, number of connections, and run interval so you can gauge complexity before loading. Safety templates include Low Battery Warning, Geofence Alert, Auto RTL on Low Battery, Speed Limit Warning, Wind Speed Failsafe, and GPS Satellite Monitor.
+
+![Templates dialog with pre-built graph scripts organized by category](screenshots/lua_tempalte_list_dialog.png)
+
+Below is the full editor with a loaded template -- the node palette on the left, the graph canvas in the center, and the inspector on the right.
+
+![Lua Graph Editor with a loaded template graph](screenshots/lua_loaded_template.png)
 
 ## Your First Script
 
@@ -120,9 +140,11 @@ end
 return update, 1000
 ```
 
-### Run Interval
+### Script Settings and Run Interval
 
-The run interval controls how often ArduPilot calls your script. Set per-graph, defaults to 200ms.
+The Script Settings panel (right sidebar, when no node is selected) lets you set a **Name** and **Description** for your graph. Below that, the **Run Interval** controls how often ArduPilot calls your script. Enter a value in milliseconds or use the preset buttons (200ms, 500ms, 1s, 2s). Lower values give faster response but use more CPU.
+
+![Script settings with name, description, and run interval presets](screenshots/Lua_project_properties_right_sidebar.png)
 
 | Interval | Use Case |
 |----------|----------|
@@ -131,7 +153,7 @@ The run interval controls how often ArduPilot calls your script. Set per-graph, 
 | 500-1000ms | Slow monitoring, battery checks |
 | 5000ms+ | Periodic logging, status reports |
 
-Shorter intervals use more CPU. ArduPilot enforces a minimum of ~50ms.
+ArduPilot enforces a minimum of ~50ms.
 
 ### Error Detection
 

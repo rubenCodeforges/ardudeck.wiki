@@ -14,7 +14,11 @@ Quick-apply presets that configure multiple failsafe parameters at once:
 
 ## Failsafe Settings
 
-Four failsafe categories are configured independently:
+The failsafe configuration screen lets you choose a **Failsafe Procedure** (Land, Drop, RTH, or None), and fine-tune timing with sliders for Failsafe Delay, Recovery Delay, Failsafe Throttle, Minimum Distance, and Stick Motion Threshold.
+
+![Safety tab with failsafe procedure selection, delay sliders, and arming safety](screenshots/msp_safety_failsafe.png)
+
+On MAVLink (ArduPilot) firmware, four failsafe categories are configured independently:
 
 ### RC Signal Lost
 
@@ -48,8 +52,6 @@ Virtual boundary that triggers an action if crossed.
 - **Max Altitude (m):** Ceiling in meters (10-1000)
 - **Max Radius (m):** Horizontal boundary in meters (30-10000)
 - **Breach Action:** Report Only, RTL or Land, Always Land, SmartRTL or RTL, Brake or Land
-
-![Safety tab showing failsafe configuration and arming safety settings](screenshots/msp_safety_failsafe.png)
 
 ## Arming Checks
 
