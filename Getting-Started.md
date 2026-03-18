@@ -5,7 +5,8 @@
 | Platform | Download |
 |----------|----------|
 | Windows | [Latest Release (.exe)](https://github.com/rubenCodeforges/ardudeck/releases/latest) |
-| macOS | [Latest Release (.dmg)](https://github.com/rubenCodeforges/ardudeck/releases/latest) |
+| macOS (Apple Silicon) | [Latest Release (.dmg)](https://github.com/rubenCodeforges/ardudeck/releases/latest) |
+| macOS (Intel) | [Latest Release (.dmg)](https://github.com/rubenCodeforges/ardudeck/releases/latest) |
 | Linux | [Latest Release (.AppImage)](https://github.com/rubenCodeforges/ardudeck/releases/latest) |
 
 ### Platform Notes
