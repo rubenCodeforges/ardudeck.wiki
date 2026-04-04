@@ -19,6 +19,16 @@
 **Firmware**
 - [[Firmware Flash]]
 
+**Flight Logs**
+- [[Flight Log Analysis]]
+- [[AI Setup]]
+
+**Map & Overlays**
+- [[Map Overlays]]
+
+**Companion Board**
+- [[Companion Board]]
+
 **Lua Graph Editor**
 - [[Lua Graph Editor]]
 - [[Lua Node Reference]]
