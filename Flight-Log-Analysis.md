@@ -6,7 +6,7 @@ ArduDeck can parse ArduPilot DataFlash `.bin` log files, run automated health di
 
 > This feature is marked **Experimental** and must be enabled in **Settings > Experimental > Flight Logs**.
 
-![Health Report with battery, failsafe, vibration, GPS, flight modes, and compass diagnostics](screenshots/log_health_report.png)
+![Health Report with battery, failsafe, vibration, GPS, flight modes, and compass diagnostics](screenshots/log-health-report.png)
 
 ## Opening a Log
 
@@ -70,7 +70,7 @@ AI insight cards persist when you navigate away and are restored when you reopen
 
 The Explorer tab provides interactive visualization of any data recorded in the log.
 
-![Log Explorer with 3D flight path, vibration chart, and field picker](screenshots/log_explorer_3d.png)
+![Log Explorer with 3D flight path, vibration chart, and field picker](screenshots/log-explorer-3d.png)
 
 ### Field Picker
 

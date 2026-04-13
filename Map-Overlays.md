@@ -2,7 +2,7 @@
 
 ArduDeck's telemetry and mission planning maps support several overlay layers that can be toggled independently. All overlay data is cached to minimize API calls and support offline use.
 
-![Mission map with airspace zones, altitude profile, and overlay layer selector](screenshots/map_overlays_airspace.png)
+![Mission map with airspace zones, altitude profile, and overlay layer selector](screenshots/map-overlays-airspace.png)
 
 ## Weather Radar
 

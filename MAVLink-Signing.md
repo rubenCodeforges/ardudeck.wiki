@@ -4,7 +4,7 @@ MAVLink signing prevents unauthorized access to your vehicle by cryptographicall
 
 **Location:** Parameters > Safety > MAVLink Signing (bottom of the page)
 
-![MAVLink signing panel with passphrase entry, saved keys, and send-to-FC activation](screenshots/mavlink_signing.png)
+![MAVLink signing panel with passphrase entry, saved keys, and send-to-FC activation](screenshots/mavlink-signing.png)
 
 ## Setup
 

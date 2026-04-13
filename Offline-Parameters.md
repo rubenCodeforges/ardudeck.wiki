@@ -6,7 +6,7 @@ ArduDeck can open, edit, and save `.param` files without connecting to a flight 
 
 When no flight controller is connected, the Configuration screen shows an **Open Parameter File** button.
 
-![Offline landing page with Open Parameter File button](screenshots/offline_params_landing.png)
+![Offline landing page with Open Parameter File button](screenshots/offline-params-landing.png)
 
 Click it to load any `.param` file from disk. ArduDeck parses the file and displays all parameters in the same table used for live configuration, with full search, group filtering, and metadata support.
 
@@ -25,7 +25,7 @@ When a file is loaded, the toolbar shows offline-specific controls:
 
 An unsaved change indicator (yellow asterisk) appears next to the filename when you have edits that have not been saved.
 
-![1146 parameters loaded from .param file with toolbar, group filters, and offline indicator](screenshots/offline_params_list.png)
+![1146 parameters loaded from .param file with toolbar, group filters, and offline indicator](screenshots/offline-params-list.png)
 
 ## Vehicle Type Selector
 

@@ -4,7 +4,7 @@ The Motor Test tab lets you spin individual motors to verify wiring order and ro
 
 > Motor Test is available when connected to an ArduPilot vehicle (Copter or QuadPlane). The vehicle must be **disarmed**.
 
-![Motor Test tab with OCTA-X frame diagram, test controls, vibration monitor, and ESC telemetry](screenshots/motor_test.png)
+![Motor Test tab with OCTA-X frame diagram, test controls, vibration monitor, and ESC telemetry](screenshots/motor-test.png)
 
 ## Frame Diagram
 

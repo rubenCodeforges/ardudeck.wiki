@@ -8,7 +8,7 @@ ArduDeck includes tools for setting up and managing companion computers. The com
 
 Browse pre-configured templates for popular companion boards. The store is the default tab and works without any connection.
 
-![Companion Board Store with ESP32, Raspberry Pi, NVIDIA Jetson, and Orange Pi](screenshots/companion_store.png)
+![Companion Board Store with ESP32, Raspberry Pi, NVIDIA Jetson, and Orange Pi](screenshots/companion-store.png)
 
 ### Supported Boards
 
@@ -19,7 +19,7 @@ Browse pre-configured templates for popular companion boards. The store is the d
 | NVIDIA Jetson | Computer Vision Companion | Install Script (SSH) |
 | Orange Pi | (coming soon) | - |
 
-![ESP32 templates - DroneBridge WiFi, ESP-NOW Long Range, MAVLink WiFi Bridge](screenshots/companion_esp32_templates.png)
+![ESP32 templates - DroneBridge WiFi, ESP-NOW Long Range, MAVLink WiFi Bridge](screenshots/companion-esp32-templates.png)
 
 ### ESP32 Flashing
 
