@@ -13,8 +13,10 @@
 - [[Safety and Failsafe]]
 - [[MAVLink Signing]]
 - [[Battery]]
+- [[Motor Test]]
 - [[Tuning Presets]]
 - [[All Parameters]]
+- [[Offline Parameters]]
 
 **Firmware**
 - [[Firmware Flash]]
