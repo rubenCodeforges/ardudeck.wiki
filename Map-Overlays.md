@@ -35,6 +35,25 @@ Pre-rendered aviation chart tiles from [OpenAIP](https://www.openaip.net/). Show
 - Zoom-adaptive detail (labels and symbols appear at appropriate zoom levels)
 - Tiles cached to disk
 
+## DIPUL UAS Geozones (Germany)
+
+Official German UAS restriction layers from the [Digitale Plattform Unbemannte Luftfahrt](https://www.dipul.de/) (DIPUL). No API key required.
+
+- Toggle with the **DIPUL** button in the map layer selector
+- The button only appears when your map viewport is inside Germany - it stays out of the way for flights anywhere else
+- **Auto-enables** the first time you pan into Germany; your on/off choice is then remembered across sessions
+- Layers rendered:
+  - Control zones (CTR)
+  - Flight restriction areas
+  - Nature reserves and protected zones
+  - Hospitals and emergency landing pads
+  - Police and military properties
+  - Federal roads
+  - Industrial sites
+- Source attribution to DFS (Deutsche Flugsicherung) and BKG (Bundesamt fuer Kartographie und Geodaesie) is built into the layer legend
+- Works on both the telemetry map and mission planner map
+- GeoJSON tiles cached locally for offline use after first load
+
 ## Terrain Elevation (Height)
 
 Color-coded terrain elevation overlay using Mapzen Terrarium DEM tiles.

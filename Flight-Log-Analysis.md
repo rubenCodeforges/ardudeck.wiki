@@ -4,8 +4,6 @@ ArduDeck can parse ArduPilot DataFlash `.bin` log files, run automated health di
 
 **Location:** Flight Logs (in the left navigation rail)
 
-> This feature is marked **Experimental** and must be enabled in **Settings > Experimental > Flight Logs**.
-
 ![Health Report with battery, failsafe, vibration, GPS, flight modes, and compass diagnostics](screenshots/log-health-report.png)
 
 ## Opening a Log
@@ -92,6 +90,16 @@ The bottom panel renders the GPS track as a 3D flight path on a map. Controls:
 - **Altitude** - toggle trail color by altitude
 - **Center** - fit the map to the flight path bounds
 - Orbit and zoom with mouse/trackpad
+
+## Side-by-Side Log Comparison
+
+Open two logs simultaneously and the explorer overlays both onto the same charts. Useful for diffing a clean flight against a problematic one, or comparing tuning iterations.
+
+- Open the first log normally, then click **Compare** in the toolbar and pick a second `.bin` file
+- Both flights render on the shared time-series chart with distinct colors per log
+- The field picker lists fields from both logs; missing fields in one log are flagged in the diff
+- Both graphs share a **synchronized zoom** - panning or zooming one chart pans the other so the same flight phase lines up across runs
+- Close the second log via the X next to its label in the chart legend
 
 ## AI Analysis
 

@@ -21,6 +21,9 @@
 **Firmware**
 - [[Firmware Flash]]
 
+**Inspector**
+- [[MAVLink Inspector]]
+
 **Flight Logs**
 - [[Flight Log Analysis]]
 - [[AI Setup]]
