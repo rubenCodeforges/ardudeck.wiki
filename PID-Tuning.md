@@ -32,6 +32,14 @@ ArduDeck detects the correct parameter scheme automatically:
 
 If the scheme can't be detected, a warning is shown with the option to fetch parameters manually.
 
+## QuadPlane: VTOL and fixed-wing controllers
+
+A QuadPlane runs two control-law sets on one autopilot: the multicopter rate controller used in hover and VTOL (`Q_A_RAT_*`), and the fixed-wing controller used in forward flight (`RLL_RATE_*` on modern ArduPlane, `RLL2SRV_*` on older firmware). They are tuned separately.
+
+When ArduDeck detects both sets on the board, the PID tab shows a **VTOL / Fixed-wing** switch. Pick which controller you want to tune and the sliders, presets, and saved profiles all follow your choice, so you can tune both without leaving the page. On any other vehicle the switch is hidden, since only one controller set exists.
+
+The switch defaults to VTOL. The subheader shows which parameter family is currently live.
+
 ## Quick Presets
 
 Click **Quick Presets** to apply a tuning style instantly. Each preset adjusts all PID gains across all axes to a known-good starting point.

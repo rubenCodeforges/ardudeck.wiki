@@ -3,6 +3,9 @@
 **Getting Started**
 - [[Getting Started]]
 
+**Mission Planning**
+- [[Mission Planning]]
+
 **Configuration**
 - [[Configuration]]
 - [[PID Tuning]]
