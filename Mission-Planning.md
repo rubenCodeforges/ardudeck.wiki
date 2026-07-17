@@ -4,6 +4,8 @@ The Mission Planner is where you build, edit, and upload autonomous missions. It
 
 ![Mission planner with a survey grid on satellite imagery, the survey panel, and the altitude profile](screenshots/mission-planning-overview.png)
 
+For laying out survey areas and corridors on a dedicated full-window map, see the [[Area Editor|Area Editor]]. Drawing there and choosing **Send to mission** drops the result into this planner as survey groups.
+
 ## Groups
 
 Every waypoint belongs to a group. A group is either a manual group (waypoints you place by hand) or a survey group (waypoints generated from a polygon or centerline). Groups give each part of a mission its own identity.
@@ -60,13 +62,25 @@ Front and side overlap, grid angle, and overshoot live under Advanced. Altitude 
 
 For photogrammetry it helps to fly the two crosshatch directions at two different altitudes. With the crosshatch pattern selected, set the second-pass altitude offset as a percentage of the relative height. The perpendicular pass then flies higher, which improves 3D reconstruction.
 
+### Terrain follow
+
+Separately from the altitude reference, the survey panel has a **Terrain follow** checkbox. ArduDeck samples a DEM at every survey waypoint and bakes ground elevation plus your AGL height into absolute altitudes, so the aircraft holds its height above terrain across a slope **without needing a terrain database on the flight controller**. The Terrain altitude reference, by contrast, relies on the FC's own terrain data.
+
 ### Battery auto-split
 
 When a survey is longer than one battery, the panel offers to split it into one battery-sized flight per sortie. Each flight becomes its own group with its own takeoff and return, independently uploadable from the list.
 
+### Split across the fleet
+
+With two or more vehicles connected in [[Multi-Vehicle|multi-vehicle]] mode, a survey can be split across the fleet instead: each vehicle gets its own contiguous slice, with an optional altitude step between vehicles.
+
+### Watching the survey fly
+
+Once the mission is running, the map tints the plan as it is flown: the flown path is highlighted and a summary chip shows percent complete and a live ETA. Survey groups whose generator exposes its coverage cells additionally tint each cell as untouched, in progress, or completed, and get a **Replay** button that animates how the plan was built, from area decomposition through routing to the final tracks.
+
 ## Corridor surveys
 
-Corridors are linear surveys that follow a path rather than fill an area: roads, railways, power lines, pipelines, and motorways. Click the Corridor button on the map toolbar and draw a centerline. ArduDeck lays parallel flight strips along it.
+Corridors are linear surveys that follow a path rather than fill an area: roads, railways, power lines, pipelines, and motorways. Open the Survey button's type menu, choose **Corridor survey**, then click **Draw Centerline** and trace the path. ArduDeck lays parallel flight strips along it. A corridor can also fork: **Add branch** draws a branch centerline off the main one, so a junction or a side road becomes part of the same survey.
 
 Corridor settings:
 
@@ -80,16 +94,28 @@ Corridor settings:
 
 ## Import an area from a GIS file
 
-Instead of tracing a boundary by hand, import it. ArduDeck reads **KML**, **KMZ**, and **GeoJSON** files and creates one survey group per polygon, with inner rings kept as no-fly holes. The map fits to the imported area so you can start tuning immediately.
+Instead of tracing a boundary by hand, import it. ArduDeck reads **KML**, **KMZ**, **GeoJSON**, and **Shapefile** files (a bare `.shp` or a zipped `.shp` + `.prj` bundle, reprojected automatically) and creates one survey group per polygon, with inner rings kept as no-fly holes. The map fits to the imported area so you can start tuning immediately.
 
 ## Terrain and altitude
 
-The Altitude Profile panel plots your route against the terrain underneath it, with the safe altitude buffer drawn in. When the route dips below the safe altitude, ArduDeck flags a terrain collision and offers a one-click fix:
+The Altitude Profile panel plots your route against the terrain underneath it, with the safe altitude buffer drawn in as a dashed line.
+
+The profile is **altitude-frame aware**: relative, terrain, and ASL waypoints are each converted to true height above sea level before plotting, so a mission that mixes frames draws where it will actually fly. Segments through terrain-frame waypoints follow the ground's undulation rather than a straight line. The vertical axis reads as altitude above home, with an ASL scale alongside once terrain data is loaded, and every waypoint label includes its height above ground (AGL).
+
+Working the profile:
+
+- **Scroll to zoom** in on any part of the route (the zoom centers on your cursor), **drag to pan**, and **Reset zoom** to see the whole mission again.
+- On normal missions, each waypoint is a draggable dot: **drag it vertically to change its altitude** (in the waypoint's own frame), or click it to select the waypoint in the table. Dots are colored by command type (takeoff, land, RTL, loiter, spline).
+- On very large surveys the profile switches to a lighter line view: hover to inspect any point's altitude and AGL, click to select the nearest waypoint.
+
+When the route dips below the safe altitude, ArduDeck flags a terrain collision and offers a one-click fix:
 
 - The terrain collision indicator in the toolbar opens the Auto Adjust dialog.
 - The upload confirmation also offers Fix Altitudes before you send an unsafe mission.
 
 Auto Adjust raises waypoints to clear terrain, and where simply raising them is not enough to clear a ridgeline, it inserts intermediate waypoints to carve a safe corridor above the ground.
+
+Terrain elevation comes from an online DEM (Copernicus data via Open-Meteo, no API key), sampled along the route and cached.
 
 ## Save, export, and upload
 

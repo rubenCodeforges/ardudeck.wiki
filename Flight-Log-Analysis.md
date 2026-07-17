@@ -66,40 +66,43 @@ AI insight cards persist when you navigate away and are restored when you reopen
 
 ## Explorer
 
-The Explorer tab provides interactive visualization of any data recorded in the log.
+The Explorer tab is a full analysis workspace built from dockable panels: **Chart**, **Flight Path**, **Fields**, plus **Events**, **Params**, and **Spectrum** panels you can add when you need them. Panels can be rearranged, closed, and restored with **Reset Layout**; your arrangement is kept while the log stays open.
 
 ![Log Explorer with 3D flight path, vibration chart, and field picker](screenshots/log-explorer-3d.png)
 
 ### Field Picker
 
-The left panel lists all message types in the log (GPS, IMU, BATT, VIBE, etc.) as collapsible, color-coded groups. Expand a group and check individual fields to add them to the chart.
+The **Fields** panel lists all message types in the log (GPS, IMU, BATT, VIBE, etc.) as collapsible, color-coded groups. Expand a group and check individual fields to add them to the chart.
 
 - **Search** - Filter message types and fields by name
 - **Clear All** - Deselect all fields at once
 - Color-coded groups make it easy to distinguish data sources on the chart
 
-### Time-Series Chart
+### Charts
 
-Selected fields are plotted on a shared time axis with automatic alignment across different message types (which may log at different rates). The chart legend shows active series with their colors.
+Selected fields are plotted on a shared time axis with automatic alignment across different message types (which may log at different rates). A colored **flight mode timeline** runs above each chart, so every spike has its mode context.
+
+- **Independent Y axes** - Toggle **Y: Indep** and every series gets its own auto-scaled axis, so RCOU values and battery voltage stop fighting for the same scale. **Y: Fit** returns to a shared axis.
+- **Windowed stats** - The legend shows **min / avg / max** per field, computed over the visible window as you zoom, or over the full log when zoomed out.
+- **Zoom and pan** - Dedicated Zoom and Pan tools, scroll to zoom, Shift+scroll for Y zoom, right-drag to pan, double-click to reset; the **?** button lists all gestures. **Reset Zoom** is one click.
+- **Add Chart** - Add comparison charts, each with its own field selection. Zoom can be **Synced** across charts so the same flight phase lines up everywhere.
+- **Export CSV** - Export the visible window of any chart as CSV.
+
+### Events
+
+The **Events** panel lists errors, events, messages, mode changes, and commands from the log, with filter chips and a **Problems only** switch. Click an entry and every chart jumps to a window around that moment; hovering walks the marker on the flight-path map.
+
+### Params
+
+The **Params** panel shows the PARM records from the log: what the vehicle was actually configured as during this flight. Filter by all, changed, or non-default, and click an in-flight parameter change to jump the charts to when it happened.
+
+### Spectrum (FFT)
+
+The **Spectrum** panel computes an FFT of the selected signals for hunting vibration peaks, with per-IMU series, a dominant-peak frequency marker, a dB scale toggle, and a **Follow zoom** mode that recomputes the spectrum for just the span you are zoomed into.
 
 ### 3D Flight Path
 
-The bottom panel renders the GPS track as a 3D flight path on a map. Controls:
-
-- **Speed** - toggle trail color by ground speed
-- **Altitude** - toggle trail color by altitude
-- **Center** - fit the map to the flight path bounds
-- Orbit and zoom with mouse/trackpad
-
-## Side-by-Side Log Comparison
-
-Open two logs simultaneously and the explorer overlays both onto the same charts. Useful for diffing a clean flight against a problematic one, or comparing tuning iterations.
-
-- Open the first log normally, then click **Compare** in the toolbar and pick a second `.bin` file
-- Both flights render on the shared time-series chart with distinct colors per log
-- The field picker lists fields from both logs; missing fields in one log are flagged in the diff
-- Both graphs share a **synchronized zoom** - panning or zooming one chart pans the other so the same flight phase lines up across runs
-- Close the second log via the X next to its label in the chart legend
+The **Flight Path** panel renders the GPS track as a 3D flight path on a map. Color the trail by **Solid**, **Modes**, **Altitude**, or **Speed**, switch the base layer, and use **Center** to fit the map to the flight. Hovering a chart shows the same instant as a marker on the path, so a spike in the graph becomes a place on the ground.
 
 ## AI Analysis
 

@@ -71,6 +71,12 @@ Then in ArduDeck, set the **same** passphrase (`mypassword`) in the MAVLink Sign
 
 **Recommended approach:** Set up signing via direct USB serial first, then use the same passphrase in mavproxy.
 
+## Compliance and audit trail
+
+The signing panel keeps a **Compliance & audit** log of signing events (key changes, activation, pauses, mismatches). Entries are hash-chained, so any tampering with the history is detectable, and the chain can be verified in place.
+
+**Export** produces a secure-link evidence pack: a JSON export of the audit chain plus a Markdown posture report, ready to hand to a security or procurement reviewer.
+
 ## Key compatibility
 
 The signing key (Base64) displayed in ArduDeck is in the same format as Mission Planner. You can copy it and use it in Mission Planner or any other GCS that supports MAVLink signing.

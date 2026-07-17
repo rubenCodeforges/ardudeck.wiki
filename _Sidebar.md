@@ -5,6 +5,13 @@
 
 **Mission Planning**
 - [[Mission Planning]]
+- [[Area Editor]]
+
+**Fleet**
+- [[Multi-Vehicle]]
+
+**Telemetry**
+- [[RTK and NTRIP]]
 
 **Configuration**
 - [[Configuration]]
@@ -36,6 +43,10 @@
 
 **Companion Board**
 - [[Companion Board]]
+
+**Camera & OSD**
+- [[OSD Tool]]
+- [[RubyFPV OSD]]
 
 **Lua Graph Editor**
 - [[Lua Graph Editor]]

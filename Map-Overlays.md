@@ -8,7 +8,7 @@ ArduDeck's telemetry and mission planning maps support several overlay layers th
 
 Real-time weather radar from [RainViewer](https://www.rainviewer.com/). No API key required.
 
-- Toggle with the **Radar** button in the map layer selector
+- Toggle with the **Weather** button in the map layer selector
 - Automatically adapts color scheme to base map: blue tones on dark/satellite layers, NEXRAD green/yellow/red on light layers
 - Updates every 5 minutes
 - Tiles cached to disk through the tile-cache protocol
@@ -64,6 +64,35 @@ Color-coded terrain elevation overlay using Mapzen Terrarium DEM tiles.
 - **Relative mode** - Show elevation relative to the vehicle's current altitude (useful during flight)
 - **AMSL / Relative toggle** - Switch between absolute and relative elevation display
 - Water areas rendered as transparent
+
+## Wind (Forecast)
+
+An animated forecast wind overlay drawn as flowing particles, so you can read wind speed and direction across the whole map at a glance. Forecast data comes from Open-Meteo and needs no API key.
+
+![Animated wind overlay with the altitude pills and forecast scrubber, and a wind rose at a clicked point](screenshots/wind-overlay-windrose.png)
+
+- Toggle with the **Wind** overlay button.
+- **Altitude pills** - sample the wind at 10, 80, 120, or 180 m above ground.
+- **Forecast scrubber** - step through the forecast hours, with a play button that auto-advances the timeline.
+- **Speed legend** - a compact color legend; click the unit to cycle between m/s, knots, mph, and km/h.
+
+### Wind rose
+
+Click any point on the map to drop a **wind rose** there. Each petal is a compass sector: petal length is how often the wind blows from that direction across the forecast window, and petal color is the mean speed in that sector. A white needle marks the currently scrubbed hour's direction, and a readout pill gives the exact speed and bearing. It is a quick way to judge prevailing wind and a crosswind before committing a survey line or a corridor.
+
+The wind overlay and wind rose are available on the telemetry map, the mission planning map, and inside the [[Area Editor|Area Editor]].
+
+## Live Air Traffic
+
+Three traffic layers put other aircraft on the telemetry and mission maps, each with its own toggle:
+
+- **Traffic** - ADS-B aircraft. Sources: a local receiver's `aircraft.json` (dump1090 / readsb / tar1090), a hosted ADS-B Exchange feed (API key), or the OpenSky network.
+- **Gliders** - gliders and light aircraft from the OGN (Open Glider Network) APRS feed.
+- **Remote ID** - Remote ID broadcasts from other drones (FAA RID / ASTM F3411 / EU Direct Remote ID) via a Remote ID receiver.
+
+Contacts render with heading and altitude tags, and an altitude filter hides traffic far above you. **Proximity rings** draw around contacts closing on your position, and a zone alert banner warns when something enters your alert radius. Pick and configure the sources in **Settings > Map Overlays**.
+
+The traffic layers are also available inside the [[Area Editor|Area Editor]].
 
 ## Setting Up API Keys
 

@@ -16,6 +16,10 @@ ArduDeck is a cross-platform ground control station for ArduPilot, Betaflight, a
 | Topic | Description |
 |-------|-------------|
 | [[Getting Started]] | Download, install, connect your flight controller |
+| [[Mission Planning]] | Grouped waypoints, survey grids, corridor surveys, GIS import, terrain-aware altitudes |
+| [[Area Editor]] | Full-window map for drawing survey areas and corridors, with a live briefing and send to mission |
+| [[Multi-Vehicle]] | Fly a fleet: the multi-vehicle engine, fleet view, group commands, survey split |
+| [[RTK and NTRIP]] | Built-in NTRIP client for centimeter RTK corrections, fleet-wide in multi-vehicle mode |
 | [[Configuration]] | Overview of all configuration tabs and how routing works |
 | [[PID Tuning]] | Tune P/I/D/FF gains per axis |
 | [[Rates]] | Configure rate curves and expo |
@@ -31,6 +35,8 @@ ArduDeck is a cross-platform ground control station for ArduPilot, Betaflight, a
 | [[AI Setup]] | Configure Claude, OpenAI, or Gemini for AI-powered features |
 | [[Map Overlays]] | Weather radar, airspace zones, aviation charts, terrain elevation |
 | [[Companion Board]] | ESP32 flashing, DroneBridge, companion computer management |
+| [[OSD Tool]] | Read/edit/upload flight-controller OSDs, build a ground-rendered HUD, and author RubyFPV OSD layouts |
+| [[RubyFPV OSD]] | Design the OSD RubyFPV draws on its ground unit, from inside ArduDeck |
 | [[Lua Graph Editor]] | Visual scripting for ArduPilot Lua scripts |
 | [[Lua Node Reference]] | Complete node catalog and API reference |
 | [[Lua Examples]] | Worked examples with generated Lua code |
