@@ -19,6 +19,7 @@ ArduDeck is a cross-platform ground control station for ArduPilot, Betaflight, a
 | [[Mission Planning]] | Grouped waypoints, survey grids, corridor surveys, GIS import, terrain-aware altitudes |
 | [[Area Editor]] | Full-window map for drawing survey areas and corridors, with a live briefing and send to mission |
 | [[Multi-Vehicle]] | Fly a fleet: the multi-vehicle engine, fleet view, group commands, survey split |
+| [[Simulator]] | Fly SITL in a live 3D world, with a heavy-lift physics engine, payload swing, live failures, and a FlightGear viewer |
 | [[RTK and NTRIP]] | Built-in NTRIP client for centimeter RTK corrections, fleet-wide in multi-vehicle mode |
 | [[Configuration]] | Overview of all configuration tabs and how routing works |
 | [[PID Tuning]] | Tune P/I/D/FF gains per axis |

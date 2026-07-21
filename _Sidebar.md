@@ -10,6 +10,9 @@
 **Fleet**
 - [[Multi-Vehicle]]
 
+**Simulator**
+- [[Simulator]]
+
 **Telemetry**
 - [[RTK and NTRIP]]
 
