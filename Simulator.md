@@ -23,6 +23,8 @@ The ArduDeck engine needs a custom frame selected under **Custom Frame Physics**
 
 The **Test Conditions** panel (drag its header to move it) adapts to whichever physics is driving the sim.
 
+![The Test Conditions panel with the motor schematic and a 20 kg payload attached, the payload swinging on its cable past a line of obstacles, and the Physics X-ray drawing thrust, weight, and net-force arrows through the aircraft](screenshots/simulator-test-conditions-xray.png)
+
 **Motors.** With the ArduDeck engine active, this section draws your frame's actual motor layout, each arm numbered with its real spin direction, so you can see at a glance which motors sit opposite each other. Click an arm to fail that motor and watch the prop go dead in the 3D world. Pick from six failure kinds (motor out, thrust loss, vibration, ESC brownout, bearing drag, asymmetric drag) and how severe, then clear them all with one button. With the built-in model, the same section drives ArduPilot's own `SIM_ENGINE_FAIL` parameter instead.
 
 **Payload.** Engine-only. Set a mass and cable length and click **Attach load** to hang it mid-flight, no restart needed. Lower, hold, or raise it with the winch buttons, or **Release** it outright. Live cable length, tension, and altitude read back from the sim as you fly.
