@@ -6,6 +6,8 @@ ArduDeck's SITL panel launches a live 3D world you can fly in before you risk a 
 
 Open the **SITL Simulator** tab and, in the **Physics & Frame** card, click **Start SITL & Open 3D World**. This starts SITL, connects ArduDeck to it, and pops out the 3D world window. If SITL is already running, the same button just opens the window.
 
+The airframe in the world is built procedurally from the selected frame's geometry, so the 3D model and the motor layout you see match the aircraft you actually fly rather than a stock stand-in, and the mass, center of gravity, and inertia the ArduDeck engine runs on come from that same layout.
+
 ## Two physics engines
 
 The **Physics engine** toggle in the same card switches what actually computes the flight:
