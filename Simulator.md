@@ -19,7 +19,7 @@ The **Physics engine** toggle in the same card switches what actually computes t
   - **Ground effect, terrain, and wind** that genuinely push the aircraft around, not a flat plane and a single wind vector.
   - **Rotor wash between vehicles** when flying a formation, so a wingman sagging in a leader's downwash is something you can actually see in the sim.
 
-The ArduDeck engine needs a custom frame selected under **Custom Frame Physics**; the heavy-lift templates (Callisto-class octa, industrial 14S octa) are ready to fly out of the box. It is copter-only today; plane and rover still fly on the built-in model.
+The ArduDeck engine needs a custom frame selected under **Custom Frame Physics**; the heavy-lift templates (Callisto-class octa, industrial 14S octa) are ready to fly out of the box. See [[Custom Frame Physics]] for how to create, import, and tune a frame for your own build. It is copter-only today; plane and rover still fly on the built-in model.
 
 ## Rehearsing with Test Conditions
 

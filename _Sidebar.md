@@ -3,6 +3,10 @@
 **Getting Started**
 - [[Getting Started]]
 
+**Hangar**
+- [[Hangar and Cargo]]
+- [[Weather Briefing]]
+
 **Mission Planning**
 - [[Mission Planning]]
 - [[Area Editor]]
@@ -12,6 +16,10 @@
 
 **Simulator**
 - [[Simulator]]
+- [[Custom Frame Physics]]
+
+**PX4**
+- [[PX4 Support]]
 
 **Telemetry**
 - [[RTK and NTRIP]]
@@ -50,6 +58,9 @@
 **Camera & OSD**
 - [[OSD Tool]]
 - [[RubyFPV OSD]]
+
+**Radio**
+- [[Radio HUD]]
 
 **Lua Graph Editor**
 - [[Lua Graph Editor]]

@@ -92,9 +92,59 @@ Corridor settings:
 
 ![Corridor survey following a road, with parallel strips and a racetrack turn at a bend](screenshots/corridor-survey.png)
 
+## Panorama capture
+
+Panorama capture is for subjects that are lines rather than areas: a shoreline, a dam face, a row of buildings. You draw the **subject** itself, and ArduDeck computes a flight path beside it that keeps the camera on it the whole way.
+
+Open the Survey button's type menu and choose **Panorama capture**, then click along the subject. The line is a spline:
+
+- **Click a point to select it** - its tangent arms appear. Drag the square arm handles to shape the curve through that point; right-click an arm to reset it.
+- **Drag a point** to move it, right-click to delete it, and click a faint midpoint dot or the dashed line to add a point.
+- Edits update the computed plan live.
+
+From the subject, ArduDeck derives everything else:
+
+- The **flight path**, offset to your chosen side (**Fly on** left or right) at the **Standoff** distance.
+- **Camera headings** at every waypoint, aiming at the nearest point of the subject. Dashed sight lines on the map show what each waypoint looks at.
+- **Photo spacing** from your camera, the standoff and altitude (slant range), and the front overlap.
+- **Yaw commands** whose turn rate is spread across each leg, so the camera pans smoothly along the subject instead of stepping at each waypoint.
+
+On Copter, set `WP_YAW_BEHAVIOR` to 0 so the mission's yaw commands control the camera heading; the panel reminds you when it applies. Panorama is line-based, so area-only settings (patterns, grid angle) do not apply to it.
+
 ## Import an area from a GIS file
 
 Instead of tracing a boundary by hand, import it. ArduDeck reads **KML**, **KMZ**, **GeoJSON**, and **Shapefile** files (a bare `.shp` or a zipped `.shp` + `.prj` bundle, reprojected automatically) and creates one survey group per polygon, with inner rings kept as no-fly holes. The map fits to the imported area so you can start tuning immediately.
+
+## Surveyed points
+
+Sites are often measured before they are flown: someone walks the ground with an RTK pole and hands over a list of coordinates. The planner takes that list as pasted text.
+
+Open the **Guides** button on the mission toolbar and choose **Points...**. Paste the measurements, one point per line, latitude first. The parser is deliberately tolerant:
+
+- Optional labels before or between the numbers (`P1; 48,66430; 10,69520` or `corner_ne 48.66505 10.69570`).
+- Decimal commas as well as decimal points.
+- Semicolon or tab separated CSV columns, or free-form spacing.
+- Trailing columns such as altitude or fix quality are ignored.
+- Comment lines (`#`) and headers are skipped and reported by line number.
+
+The dialog shows how many points were recognized as you paste. Then choose:
+
+- **Markers** - the points land on the mission map as numbered pins in the set's color. Click a pin for its label and full-precision coordinates.
+- **Connected polygon** - the points become a boundary outline in measurement order, and the guides list offers **Plan** to load it straight into the survey panel.
+
+Surveyed points are deliberate measurements, so unlike GIS file imports they are never simplified.
+
+## Flight preview
+
+Flight preview plays the planned mission on the map before anything is uploaded, so you can see what the aircraft and the camera will actually do. It is a kinematic playback of the mission's own commands, not a simulation.
+
+Click **Preview** in the map toolbar. A preview panel docks next to the altitude profile:
+
+- Pick a **waypoint group** to preview, or the entire mission.
+- **Play/pause**, playback speed (1x, 4x, 10x), and a draggable timeline. Purple ticks mark where camera behavior changes.
+- On the map, a drone gizmo flies the route with a camera cone showing where the camera points at every moment. Yaw commands slew the cone at their commanded rate, and ROI commands track their target, so a stepped or smooth camera pan in the preview reflects exactly what the mission will fly.
+
+The preview opens paused at 0:00; nothing plays until you press play.
 
 ## Terrain and altitude
 
@@ -126,6 +176,10 @@ The Save menu in the toolbar covers every destination for a plan:
 - **QGC Plan (.plan)**: QGroundControl plan format.
 
 Use **Open** to load a mission from a file. Upload to the flight controller with the FC upload button, or upload a single group from its header. File operations use disk and folder icons, and flight controller transfers use up and down arrows, so the two are easy to tell apart.
+
+### Upload gate
+
+The planner tracks whether the mission on the vehicle matches what is on screen. After any edit the mission is marked **NOT UPLOADED**, and the Start action gates on it, offering **Upload & Start** in one step so the vehicle cannot fly a stale plan. Uploads also show a preview first: the flattened waypoint list, feasibility flags, and which groups are included, before anything is sent.
 
 ## Related
 

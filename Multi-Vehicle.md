@@ -64,19 +64,21 @@ Formations work from the **Orders** menu (right-click a fleet card or map marker
 
 If you have vehicles multi-selected, only those become wingmen; otherwise the whole fleet forms up. **Break formation** releases everyone, or a single vehicle can **Leave formation**.
 
-The rail also carries fleet-wide coordinated actions when the engine supports them: **Take off all** (synchronized takeoff to a chosen altitude) and **Start leader mission** (the leader flies its mission, the formation follows).
+The rail also carries fleet-wide coordinated actions when the engine supports them: **Take off all** (synchronized takeoff to a chosen altitude), **Start leader mission** (the leader flies its mission, the formation follows), and **Start missions** (every vehicle with an assigned waypoint group gets it uploaded and flies it in AUTO - see the distributed survey below). A status line under the buttons shows the engine's live report for the last group command (accepted, arming, takeoff commanded, or an error), so a rejected command is visible instead of failing silently.
 
-## Multi-vehicle survey
+## Multi-vehicle survey: Distribute to fleet
 
-Plan one area, split it across the fleet, and upload a slice to each vehicle:
+Plan one survey, split it across the fleet with one click, and launch every slice together:
 
-1. Draw a survey polygon in the [[Mission Planning|Mission Planner]] as usual.
-2. With two or more vehicles connected, click the split-across-fleet button in the survey toolbar.
-3. Choose which vehicles to include and an optional altitude step (each vehicle flies a slightly different height as a safety layer).
-4. Click **Generate split**. ArduDeck divides the area by actual track workload, builds each vehicle's grid, and shows the waypoint count, area, and altitude per vehicle.
-5. Click **Upload all**. Each vehicle's mission is uploaded to it in turn.
+1. Plan a survey in the [[Mission Planning|Mission Planner]] as usual.
+2. With two or more vehicles connected, a **Distribute to fleet** button appears in the mission toolbar (it shows the vehicle count). It targets the selected group, or the largest unassigned one.
+3. Click it. The plan splits into one mission per vehicle, balanced by actual flight path length rather than waypoint count. Each per-vehicle mission is complete on its own: takeoff, survey speed, camera trigger, and return to launch are replicated, and waypoint-specific commands stay with their waypoints.
+4. Each mission becomes a waypoint group named for its vehicle, assigned to it and colored with its identity color, so the map shows exactly who flies what. Clicking a vehicle in the fleet rail highlights its share.
+5. In **Fleet Ops** on the telemetry screen, **Take off all** lifts the fleet, then **Start missions** uploads every vehicle's assigned group and switches each to AUTO, one after another (sequential, so the uploads do not fight over the link).
 
-The slices are contiguous, so coverage has no gaps or overlaps.
+The survey group itself survives the split: it keeps the polygon and settings, and regenerating it (after moving the boundary, for example) re-splits the fresh waypoints into the same per-vehicle groups, with assignments and colors intact. Deleting the per-vehicle groups returns the survey to a single mission on the next regenerate.
+
+After the split, a **Distributed** pill in the mission toolbar confirms the state; the button reappears when there is a new undistributed plan to split.
 
 ## Fleet log analysis
 
@@ -89,6 +91,12 @@ With the engine running, the built-in NTRIP client injects RTK corrections into 
 ## Practice with a SITL swarm
 
 The SITL panel has a **Swarm** mode: pick a vehicle count (2-20), spacing, and a spawn layout (grid, line, or circle), and ArduDeck launches that many SITL instances with unique system IDs and offset home positions, wiring each one into the fleet automatically. A safe way to rehearse formations and group commands before risking airframes.
+
+## Several ground stations on one link
+
+Every GCS defaults to MAVLink system ID 255, so two stations watching the same vehicle collide: stateful transfers (parameters, missions, FTP) cannot be told apart and interleave. ArduDeck's own ID is configurable under **Settings > Advanced > MAVLink > GCS System ID** (1-255, default 255). Give each monitoring station its own ID and the transfers stay clean.
+
+One caveat: ArduPilot only accepts joystick / RC override from, and runs its GCS failsafe against, the ID in `SYSID_MYGCS` (`MAV_GCS_SYSID` on 4.6 and later). Keep the station that actually flies the vehicle matched to that parameter; monitors take the other IDs.
 
 ## Notes and limits
 

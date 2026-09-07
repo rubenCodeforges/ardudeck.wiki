@@ -1,12 +1,13 @@
 # ArduDeck
 
-ArduDeck is a cross-platform ground control station for ArduPilot, Betaflight, and iNav flight controllers. It replaces the legacy Mission Planner (C#/.NET WinForms) with a modern Electron + React desktop app. Connect via USB serial, TCP, or UDP, configure your vehicle, plan missions, flash firmware, and monitor telemetry in real time.
+ArduDeck is a cross-platform ground control station for ArduPilot, PX4 (experimental), Betaflight, and iNav flight controllers. It replaces the legacy Mission Planner (C#/.NET WinForms) with a modern Electron + React desktop app. Connect via USB serial, TCP, or UDP, configure your vehicle, plan missions, flash firmware, and monitor telemetry in real time.
 
 ## Supported Firmware
 
 | Firmware | Protocol | Support Level |
 |----------|----------|---------------|
 | ArduPilot (Copter, Plane, VTOL, Rover, Boat, Sub) | MAVLink v1/v2 | Full configuration, mission planning, telemetry |
+| PX4 (experimental) | MAVLink v2 | Flight modes, configuration tabs, parameters, missions, ULog analysis, in-app SITL (see [[PX4 Support]]) |
 | iNav | MSP v1/v2 | PID/Rates/Modes, servo mixer, OSD, firmware flash |
 | Betaflight | MSP v1/v2 | PID/Rates/Modes, firmware flash |
 | Legacy boards (iNav < 2.1, Betaflight < 4.0, Cleanflight) | CLI over MSP | CLI-powered GUI |
@@ -21,6 +22,10 @@ ArduDeck is a cross-platform ground control station for ArduPilot, Betaflight, a
 | [[Multi-Vehicle]] | Fly a fleet: the multi-vehicle engine, fleet view, group commands, survey split |
 | [[Simulator]] | Fly SITL in a live 3D world, with a heavy-lift physics engine, payload swing, live failures, and a FlightGear viewer |
 | [[RTK and NTRIP]] | Built-in NTRIP client for centimeter RTK corrections, fleet-wide in multi-vehicle mode |
+| [[Hangar and Cargo]] | Optional cargo loaded straight into the app: browse, activate, and update from the built-in Hangar |
+| [[Weather Briefing]] | Pre-flight go or no-go: launch gates, geomagnetic Kp forecast, and declination for a map-picked site |
+| [[PX4 Support]] | Experimental PX4 support: modes, configuration tabs, parameters, ULog analysis, in-app PX4 SITL |
+| [[Radio HUD]] | The ArduDeck HUD widget on an EdgeTX radio screen, built from tile pages in the Radio tab |
 | [[Configuration]] | Overview of all configuration tabs and how routing works |
 | [[PID Tuning]] | Tune P/I/D/FF gains per axis |
 | [[Rates]] | Configure rate curves and expo |

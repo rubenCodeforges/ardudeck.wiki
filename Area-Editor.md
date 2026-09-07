@@ -30,6 +30,7 @@ The tool rail down the left side holds the drawing and editing tools:
 | Edit | Move, add, and remove the points of the selected object. |
 | Hole | Cut a no-fly hole into the selected area; double-click to finish. |
 | Split | Slice an area into two with a line across it. |
+| Merge | Combine overlapping areas into one. Every group of areas that touch or overlap becomes a single boundary. |
 | Measure | Read off distance and area without creating an object. |
 
 ### Areas and corridors
@@ -42,11 +43,17 @@ An **area** is a closed region (polygon, rectangle, or circle) that a survey gri
 - **Split** divides one area into two independent objects along a drawn line.
 - **Buffer** (in the Select tool's options when an area is selected) grows or shrinks the selected boundary by a margin in meters, useful for adding a safety border around a parcel.
 
-Undo and redo (Cmd/Ctrl+Z and Cmd/Ctrl+Shift+Z) cover every edit. Delete or Backspace removes the selected object or measurement.
+Undo and redo (Cmd/Ctrl+Z and Cmd/Ctrl+Shift+Z) cover every edit. Delete or Backspace removes the selected object or measurement. Control points are drawn large enough to grab reliably, and edits apply live as you drag.
+
+Your work autosaves continuously - a Saved indicator in the header confirms it - so closing the window mid-layout loses nothing.
 
 ## Objects panel
 
 Every shape you draw appears in the Objects list on the right. Each entry has a visibility toggle, a color swatch, and a name. This is where a multi-area job stays organized: name each area, hide the ones you are not working on, and recolor them so they read clearly on the map.
+
+### Roles: survey area or guide
+
+An area's role decides what it becomes in the mission. The default role is a survey area. Mark an area as a **guide** instead and Send to mission puts it on the mission map as a reference outline only - a dashed boundary that generates nothing until you ask. Guides are for context: a property line, a legal boundary, a landmark to plan around. From the mission map's Guides list you can later start a survey from a guide on demand. Guide entries carry a GD badge in the Objects list.
 
 ## Base maps and overlays
 
