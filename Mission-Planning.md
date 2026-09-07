@@ -96,6 +96,8 @@ Corridor settings:
 
 Panorama capture is for subjects that are lines rather than areas: a shoreline, a dam face, a row of buildings. You draw the **subject** itself, and ArduDeck computes a flight path beside it that keeps the camera on it the whole way.
 
+![A shoreline subject drawn as a spline with tangent handles, the computed flight path beside it with camera sight lines](screenshots/panorama-capture.jpg)
+
 Open the Survey button's type menu and choose **Panorama capture**, then click along the subject. The line is a spline:
 
 - **Click a point to select it** - its tangent arms appear. Drag the square arm handles to shape the curve through that point; right-click an arm to reset it.
@@ -119,6 +121,8 @@ Instead of tracing a boundary by hand, import it. ArduDeck reads **KML**, **KMZ*
 
 Sites are often measured before they are flown: someone walks the ground with an RTK pole and hands over a list of coordinates. The planner takes that list as pasted text.
 
+![The Surveyed points dialog with a pasted list and 8 points recognized](screenshots/surveyed-points.jpg)
+
 Open the **Guides** button on the mission toolbar and choose **Points...**. Paste the measurements, one point per line, latitude first. The parser is deliberately tolerant:
 
 - Optional labels before or between the numbers (`P1; 48,66430; 10,69520` or `corner_ne 48.66505 10.69570`).
@@ -137,6 +141,8 @@ Surveyed points are deliberate measurements, so unlike GIS file imports they are
 ## Flight preview
 
 Flight preview plays the planned mission on the map before anything is uploaded, so you can see what the aircraft and the camera will actually do. It is a kinematic playback of the mission's own commands, not a simulation.
+
+![Flight preview playing a shoreline mission, camera cone on the map and the timeline below](screenshots/flight-preview.jpg)
 
 Click **Preview** in the map toolbar. A preview panel docks next to the altitude profile:
 

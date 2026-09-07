@@ -2,6 +2,8 @@
 
 The Pre-Flight Weather Briefing turns the scattered checks every pilot runs before a flight into one clear verdict. It briefs a specific site, your field, not your city, with launch gates for wind and precipitation, plus the two things most briefings skip: geomagnetic activity, because a Kp storm degrades RTK fixes and compasses, and the local magnetic declination.
 
+![The briefing for a field site: NO GO verdict, launch gates, and the geomagnetic panel](screenshots/weather-briefing.jpg)
+
 The briefing is a cargo: install **Pre-Flight Weather Briefing** from the Cargo Bay (see [[Hangar and Cargo]]), and the Weather view appears in the left sidebar.
 
 It needs an internet connection: forecasts come from Open-Meteo, geomagnetic data from NOAA SWPC, and declination from the WMM2025 model.

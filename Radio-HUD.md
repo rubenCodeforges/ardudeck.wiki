@@ -8,11 +8,15 @@ The Radio HUD is an ArduDeck widget for EdgeTX radios: it puts a live HUD on the
 
 The top bar (armed state, flight mode, TX battery, link quality) and the message ticker at the bottom (the vehicle's INFO/WARN status texts) are fixed. Everything between them is yours to arrange out of tiles:
 
+![The Radio HUD preview on a TX15 screen model: map tile, compass, and home distance](screenshots/radio-hud-preview.jpg)
+
 Attitude ball, Speed, Alt / Vspd, GPS, Wind, Battery, Home (distance and bearing), Compass, Flight Timer, Signal, TX Battery, Throttle, IMU Temp, Rangefinder, Position, Map, and Mission WP.
 
 ## Pages and layout editing
 
 The HUD is organized as **pages** you flip through on the radio: for example a map page for the flight out and an instruments page for the work overhead. In the Radio HUD tab:
+
+![Editing a page: drag and resize tiles on the grid, add tiles from the list](screenshots/radio-hud-editing.jpg)
 
 1. Pick your radio model in the preview dropdown (for example **TX15 (480x320)**). The preview models that radio's actual screen, so what you see is what the radio renders.
 2. Use the numbered tabs to switch pages, **+** to add one, **x** to remove one.
@@ -30,6 +34,8 @@ The widget renders in a **Dark** or **Light** theme. Color screens get the full 
 | **Cells (S)** / **Capacity (mAh)** | Leave on `auto` to detect from telemetry, or pin them for a specific pack. |
 | **Low (V/cell)** / **Critical (V/cell)** | Per-cell voltage thresholds for the battery tile's warning colors. |
 | **Demo mode on the radio** | The widget plays a canned flight on the radio itself, for testing a layout with the aircraft off. |
+
+![A second page with attitude ball, signal, and battery tiles](screenshots/radio-hud-page2.jpg)
 
 ## Field maps
 

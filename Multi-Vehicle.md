@@ -70,6 +70,8 @@ The rail also carries fleet-wide coordinated actions when the engine supports th
 
 Plan one survey, split it across the fleet with one click, and launch every slice together:
 
+![A coverage plan split into ten colored per-vehicle sections](screenshots/distribute-to-fleet.jpg)
+
 1. Plan a survey in the [[Mission Planning|Mission Planner]] as usual.
 2. With two or more vehicles connected, a **Distribute to fleet** button appears in the mission toolbar (it shows the vehicle count). It targets the selected group, or the largest unassigned one.
 3. Click it. The plan splits into one mission per vehicle, balanced by actual flight path length rather than waypoint count. Each per-vehicle mission is complete on its own: takeoff, survey speed, camera trigger, and return to launch are replicated, and waypoint-specific commands stay with their waypoints.
@@ -91,6 +93,8 @@ With the engine running, the built-in NTRIP client injects RTK corrections into 
 ## Practice with a SITL swarm
 
 The SITL panel has a **Swarm** mode: pick a vehicle count (2-20), spacing, and a spawn layout (grid, line, or circle), and ArduDeck launches that many SITL instances with unique system IDs and offset home positions, wiring each one into the fleet automatically. A safe way to rehearse formations and group commands before risking airframes.
+
+![Fleet Ops with Take off all and Start missions for a ten vehicle fleet](screenshots/fleet-ops-start-missions.jpg)
 
 ## Several ground stations on one link
 

@@ -10,6 +10,8 @@ The **Hangar** is where cargo lives, and it is right inside the app.
 
 The Cargo Bay has two tabs:
 
+![The Cargo Bay: available cargo cards with Active toggles](screenshots/cargo-bay.jpg)
+
 - **Browse** lists the cargo available in the Hangar, with a category filter (AI, Fleet, Mission, Safety), a short description, the current version, and a download count. Click a card to install.
 - **On board** lists what is already installed.
 
@@ -35,6 +37,8 @@ Turns the scattered checks every pilot runs before a flight into one clear verdi
 
 Version-controlled memory for your fleet. Parameter snapshots, missions, and survey areas are saved with full history, so you can diff a parameter set against last month's known-good one and restore it, or bring back the plan that worked. Snapshots can be taken manually or automatically after parameter writes, and the vault can optionally sync to an online backup.
 
+![Fleet Vault: parameter snapshot history for a vehicle](screenshots/fleet-vault.jpg)
+
 ### Mission Library
 
 A personal library for mission plans. Save whole plans with their waypoint groups and surveys intact, browse them with map previews, load them back into the planner, and attach flight logs to the missions they flew.
@@ -42,6 +46,8 @@ A personal library for mission plans. Save whole plans with their waypoint group
 ### Claude Advisor
 
 Read-only Claude for ArduDeck, running on your own Anthropic API key. It reads the connected vehicle's current parameters and telemetry and answers questions about them in plain language. It is advisory by design: it never writes a parameter or sends a command, every change still goes through your hands, and its answers should be verified like any advice. Configure the API key in the panel after installing; see also [[AI Setup]].
+
+![Claude Advisor open beside the tuning screen](screenshots/claude-advisor.jpg)
 
 ## See also
 
