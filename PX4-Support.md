@@ -1,10 +1,10 @@
 # PX4 Support
 
-ArduDeck speaks ArduPilot natively, and it now speaks PX4 too. Connect a PX4 vehicle and the app switches with it: PX4's own flight modes, PX4 parameter metadata, PX4-specific configuration tabs, ULog analysis, and an in-app PX4 SITL for trying all of it without hardware.
+ArduDeck speaks ArduPilot natively, and it speaks PX4 too. Connect a PX4 vehicle and the app switches with it: PX4's own flight modes, PX4 parameter metadata, PX4-specific configuration tabs, ULog analysis, and an in-app PX4 SITL for trying all of it without hardware.
 
 ![A PX4 quad flying a mission in ArduDeck, Hold mode, instruments on the map](screenshots/px4-flying.jpg)
 
-**Status: experimental.** The full flow works against PX4 SITL, but it has not been proven on real PX4 hardware yet. Treat it as a preview, verify anything it tells you against QGroundControl if the vehicle matters, and please report what breaks on the [issue tracker](https://github.com/rubenCodeforges/ardudeck/issues).
+**Status: supported.** PX4 support covers all the features described on this page. If something does not work on your vehicle, please report it on the [issue tracker](https://github.com/rubenCodeforges/ardudeck/issues).
 
 ## Detection
 
